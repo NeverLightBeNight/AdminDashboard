@@ -1,6 +1,7 @@
 import { useState, type ChangeEvent } from "react";
 import LandingDashboard from "./components/LandingDashBoard/LandingDashboard";
 import { clients } from "./data/clients";
+import Search from "./components/Search";
 
 const App = () => {
   const [searchValue, setSearchValue] = useState<string>("");
@@ -28,12 +29,7 @@ const App = () => {
       <div className="container">
         <div className="dashboard">
           <div className="dashboard__search--clients">
-            <input
-              type="search"
-              placeholder="Поиск по имени или телефону..."
-              className="dashboard__search--input"
-              onChange={inputFc}
-            />
+            <Search inputFc={inputFc}/>
 
             <ul className="dashboard__search--list">
               {clients.length === 0 && (
