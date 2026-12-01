@@ -1,3 +1,11 @@
+:root {
+  --landing-background: #000;
+  --landing--color--text: #fff;
+  --reception--background: #fff;
+  --reception--color--text: #000;
+  --letter-spacing-reception-landing-title: 1.5px;
+}
+
 * {
   margin: 0;
   padding: 0;

@@ -1,0 +1,26 @@
+.landing {
+  max-width: 100%;
+  width: 100%;
+  min-height: 60px;
+  height: 100%;
+  background: var(--landing-background);
+  color: var(--landing--color--text);
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding-inline: 2rem;
+}
+
+.reception {
+  background: var(--reception--background);
+  color: var(--reception--color--text);
+  padding: 5px 15px;
+  letter-spacing: var(--letter-spacing-reception-landing-title);
+  border-radius: calc(35px / 2);
+  margin-right: 10px;
+}
+
+.landing__title {
+  font-size: 23px;
+  letter-spacing: var(--letter-spacing-reception-landing-title);
+}
