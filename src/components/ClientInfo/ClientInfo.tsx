@@ -2,15 +2,16 @@ import { useState, type ChangeEvent } from "react";
 import type { IClient } from "../../types/t-clients";
 import { plans } from "../../data/plans";
 import { getMembershipStatus } from "../../utils/membershipStatus";
-import { formatDate } from "../../utils/date";
+import { formatDate, getToday } from "../../utils/date";
 import classes from "./clientInfo.module.css";
 
 interface IClientInfoProps {
   client: IClient;
   onSell: (clientId: number, planId: number) => void;
+  onToggleVisit: (clientId: number) => void;
 }
 
-const ClientInfo = ({ client, onSell }: IClientInfoProps) => {
+const ClientInfo = ({ client, onSell, onToggleVisit }: IClientInfoProps) => {
   const { id, name, phone, membership, visits } = client;
   const [planId, setPlanId] = useState<number | null>(null);
 
@@ -18,6 +19,8 @@ const ClientInfo = ({ client, onSell }: IClientInfoProps) => {
   const canSell: boolean = status !== "Активен";
   const sortedVisits: string[] = [...visits].sort().reverse();
   const currentPlan = plans.find((p) => p.id === membership?.planId);
+  const visitedToday: boolean = visits.includes(getToday());
+  const canVisit: boolean = status === "Активен";
 
   const handlePlan = (e: ChangeEvent<HTMLSelectElement>): void => {
     setPlanId(e.target.value ? Number(e.target.value) : null);
@@ -67,6 +70,15 @@ const ClientInfo = ({ client, onSell }: IClientInfoProps) => {
       ) : (
         <p className={classes.empty}>Абонемента нет</p>
       )}
+
+      <button
+        type="button"
+        className={classes.button}
+        disabled={!visitedToday && !canVisit}
+        onClick={() => onToggleVisit(id)}
+      >
+        {visitedToday ? "Отменить посещение" : "Отметить посещение"}
+      </button>
 
       {canSell ? (
         <div className={classes.sell}>

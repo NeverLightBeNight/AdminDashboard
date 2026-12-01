@@ -15,4 +15,8 @@ export interface IClient {
   phone: string;
   membership: IMemberShip | null;
   visits: string[];
+  subscription?: {
+    visitsLeft: number | null;  
+    visitDates: string[];   
+  };
 }

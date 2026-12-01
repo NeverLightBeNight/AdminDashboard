@@ -60,6 +60,41 @@ const App = () => {
     );
   };
 
+  const toggleVisit = (clientId: number): void => {
+    const today = getToday();
+
+    setClients((prev) =>
+      prev.map((client) => {
+        if (client.id !== clientId || !client.membership) return client;
+
+        const { visitsLeft } = client.membership;
+        const visitedToday = client.visits.includes(today);
+
+        if (visitedToday) {
+          return {
+            ...client,
+            visits: client.visits.filter((date) => date !== today),
+            membership: {
+              ...client.membership,
+              visitsLeft: visitsLeft === null ? null : visitsLeft + 1,
+            },
+          };
+        }
+
+        if (getMembershipStatus(client) !== "Активен") return client;
+
+        return {
+          ...client,
+          visits: [...client.visits, today],
+          membership: {
+            ...client.membership,
+            visitsLeft: visitsLeft === null ? null : visitsLeft - 1,
+          },
+        };
+      })
+    );
+  };
+
   return (
     <>
       <LandingDashboard />
@@ -109,7 +144,11 @@ const App = () => {
 
           <div className="dashboard__info--clients">
             {selectedClient ? (
-              <ClientInfo client={selectedClient} onSell={sellMembership} />
+              <ClientInfo
+                client={selectedClient}
+                onSell={sellMembership}
+                onToggleVisit={toggleVisit}
+              />
             ) : (
               <Warn />
             )}

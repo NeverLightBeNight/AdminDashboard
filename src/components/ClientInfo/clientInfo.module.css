@@ -90,11 +90,32 @@
 }
 
 .history {
-  flex: 1;
-  min-height: 0;
+  flex: 1 0 auto;
+  min-height: 260px;
   display: flex;
   flex-direction: column;
   gap: 12px;
+}
+
+.visits {
+  flex: 1;
+  min-height: 200px;
+  overflow-y: auto;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  scrollbar-width: thin;
+}
+
+.visit {
+  flex-shrink: 0;
+  padding: 14px 20px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.04);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 1px;
 }
 
 .historyHeader {
@@ -103,26 +124,6 @@
   align-items: center;
 }
 
-.visits {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  scrollbar-width: thin;
-}
-
-.visit {
-  flex-shrink: 0;
-  padding: 10px 16px;
-  border-radius: 12px;
-  background: rgba(0, 0, 0, 0.04);
-  font-size: 17px;
-  font-weight: 500;
-  letter-spacing: 1px;
-}
 
 .sell {
   display: flex;
@@ -167,7 +168,7 @@
 
   .visits {
     flex: none;
-    max-height: 220px;
+    max-height: 280px;
   }
 
   .history {
@@ -215,7 +216,7 @@
   }
 
   .visit {
-    padding: 8px 12px;
-    font-size: 16px;
+    padding: 12px 14px;
+    font-size: 18px;
   }
 }
