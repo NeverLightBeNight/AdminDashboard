@@ -32,7 +32,7 @@ const App = () => {
               type="search"
               placeholder="Поиск по имени или телефону..."
               className="dashboard__search--input"
-              onInput={inputFc}
+              onChange={inputFc}
             />
 
             <ul className="dashboard__search--list">
