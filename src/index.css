@@ -133,3 +133,27 @@ body {
   font-weight: bold;
   color: rgba(0, 0, 0, .3);
 }
+
+.dashboard__search--list--item-status {
+  color: #fff;
+  padding: 5px 15px;
+  border-radius: calc(28px / 2);
+  white-space: nowrap;
+  background: #8a8a8a;
+}
+
+.dashboard__search--list--item-status[data-status="Активен"] {
+  background: green;
+}
+
+.dashboard__search--list--item-status[data-status="Истёк"] {
+  background: #d93025;
+}
+
+.dashboard__search--list--item-status[data-status="Занятия закончились"] {
+  background: #e8890c;
+}
+
+.dashboard__search--list--item-status[data-status="Нет абонемента"] {
+  background: #8a8a8a;
+}

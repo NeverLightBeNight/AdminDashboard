@@ -1,3 +1,8 @@
+export type MembershipStatus =
+  | "Активен"
+  | "Истёк"
+  | "Занятия закончились"
+  | "Нет абонемента";
 export interface IMemberShip {
   planId: number;
   endDate: string;
