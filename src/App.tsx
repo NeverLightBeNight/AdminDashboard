@@ -15,6 +15,7 @@ const App = () => {
             />
 
             <ul className="dashboard__search--list">
+              {clients.length === 0 && <p className="dashboard__info--clients-p">Не один клиент еще не записан</p>}
               {clients.map((client) => (
                 <li key={client.id} className="dashboard__search--list--item">
                   <div className="dashboard__search--list--info">
@@ -34,8 +35,8 @@ const App = () => {
             </ul>
           </div>
           <div className="dashboard__info--clients">
-            <p>{clients.length === 0 && 'Не один клиент еще не записан'}</p>
-            <p>Выберите клиента</p>
+            <p className="dashboard__info--clients-p">{clients.length === 0 && 'Не один клиент еще не записан'}</p>
+            <p className="dashboard__info--clients-p">Выберите клиента</p>
           </div>
         </div>
       </div>

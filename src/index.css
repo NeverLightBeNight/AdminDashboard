@@ -126,7 +126,7 @@ body {
   height: 100%;
 }
 
-.dashboard__info--clients p {
+.dashboard__info--clients-p {
   text-align: center;
   font-size: 22px;
   letter-spacing: 1.8px;
