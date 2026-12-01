@@ -1,6 +1,6 @@
-import type { IPlans } from "../types/t-plans";
+import type { IPlan } from "../types/t-plans";
 
-export const plans: IPlans[] = [
+export const plans: IPlan[] = [
   {
     id: 1,
     title: "Разовое",

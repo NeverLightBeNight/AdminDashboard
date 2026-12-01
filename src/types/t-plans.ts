@@ -1,4 +1,4 @@
-export interface IPlans {
+export interface IPlan {
   id: number;
   title: string;
   visits: number | null;
