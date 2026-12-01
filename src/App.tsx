@@ -33,7 +33,10 @@ const App = () => {
               ))}
             </ul>
           </div>
-          <div className="dashboard__info--clients"></div>
+          <div className="dashboard__info--clients">
+            <p>{clients.length === 0 && 'Не один клиент еще не записан'}</p>
+            <p>Выберите клиента</p>
+          </div>
         </div>
       </div>
     </>
