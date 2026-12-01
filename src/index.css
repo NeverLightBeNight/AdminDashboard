@@ -157,3 +157,88 @@ body {
 .dashboard__search--list--item-status[data-status="Нет абонемента"] {
   background: #8a8a8a;
 }
+
+@media (max-width: 1024px) {
+  .container {
+    padding-inline: 16px;
+  }
+
+  .dashboard {
+    grid-template-columns: 0.85fr 1fr;
+    padding: 16px;
+  }
+
+  .dashboard__search--clients {
+    padding: 16px;
+  }
+
+  .dashboard__search--list--item {
+    padding-inline: 1rem;
+  }
+
+  .dashboard__search--list--item-name {
+    font-size: 18px;
+  }
+}
+
+
+@media (max-width: 768px) {
+  .container {
+    margin-top: 20px;
+    padding-inline: 12px;
+  }
+
+  .dashboard {
+    height: auto;
+    min-height: 0;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    gap: 16px;
+    padding: 12px;
+    border-radius: 16px;
+    box-shadow: 0 0 6px 8px rgba(0, 0, 0, 0.02);
+  }
+
+  .dashboard__search--clients {
+    height: 440px;
+    padding: 12px;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 8px;
+    border-right: none;
+    border-bottom: 2px solid rgba(0, 0, 0, 0.09);
+  }
+
+  .dashboard__search--input {
+    height: 48px;
+    font-size: 16px;
+  }
+
+  .dashboard__info--clients {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard__search--list--item {
+    gap: 10px;
+    padding-inline: 0.5rem;
+  }
+
+  .dashboard__search--list--item-name {
+    font-size: 16px;
+    letter-spacing: 0.5px;
+  }
+
+  .dashboard__search--list--item-phone {
+    font-size: 14px;
+  }
+
+  .dashboard__search--list--item-status {
+    max-width: 120px;
+    padding: 4px 10px;
+    font-size: 12px;
+    line-height: 1.2;
+    text-align: center;
+    white-space: normal;
+  }
+}

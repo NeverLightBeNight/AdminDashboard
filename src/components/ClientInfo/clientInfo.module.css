@@ -123,3 +123,99 @@
   font-weight: 500;
   letter-spacing: 1px;
 }
+
+.sell {
+  display: flex;
+  gap: 12px;
+}
+
+.select {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 15px;
+  font-size: 16px;
+  font-family: "Open sans", system-ui, sans-serif;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 12px;
+  background: #fff;
+  outline: none;
+}
+
+.button {
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #fff;
+  background: green;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.button:disabled {
+  background: #b5b5b5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+  .card {
+    height: auto;
+    padding: 12px;
+    gap: 18px;
+  }
+
+  .visits {
+    flex: none;
+    max-height: 220px;
+  }
+
+  .history {
+    flex: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .titleRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .name {
+    font-size: 22px;
+    letter-spacing: 1px;
+  }
+
+  .phone {
+    font-size: 16px;
+  }
+
+  .row {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+
+  .label {
+    font-size: 14px;
+  }
+
+  .value {
+    font-size: 16px;
+  }
+
+  .sell {
+    flex-direction: column;
+  }
+
+  .select,
+  .button {
+    width: 100%;
+    font-size: 16px;
+  }
+
+  .visit {
+    padding: 8px 12px;
+    font-size: 16px;
+  }
+}

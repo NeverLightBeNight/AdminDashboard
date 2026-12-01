@@ -1,24 +1,43 @@
+import { useState, type ChangeEvent } from "react";
 import type { IClient } from "../../types/t-clients";
+import { plans } from "../../data/plans";
+import { getMembershipStatus } from "../../utils/membershipStatus";
+import { formatDate } from "../../utils/date";
 import classes from "./clientInfo.module.css";
 
 interface IClientInfoProps {
   client: IClient;
+  onSell: (clientId: number, planId: number) => void;
 }
 
-const formatDate = (iso: string): string => {
-  const [year, month, day] = iso.split("-");
-  return `${day}.${month}.${year}`;
-};
+const ClientInfo = ({ client, onSell }: IClientInfoProps) => {
+  const { id, name, phone, membership, visits } = client;
+  const [planId, setPlanId] = useState<number | null>(null);
 
-const ClientInfo = ({ client }: IClientInfoProps) => {
-  const { name, phone, membership, visits } = client;
-
+  const status = getMembershipStatus(client);
+  const canSell: boolean = status !== "Активен";
   const sortedVisits: string[] = [...visits].sort().reverse();
+  const currentPlan = plans.find((p) => p.id === membership?.planId);
+
+  const handlePlan = (e: ChangeEvent<HTMLSelectElement>): void => {
+    setPlanId(e.target.value ? Number(e.target.value) : null);
+  };
+
+  const handleSell = (): void => {
+    if (planId === null) return;
+    onSell(id, planId);
+    setPlanId(null);
+  };
 
   return (
     <div className={classes.card}>
       <div className={classes.header}>
-        <h2 className={classes.name}>{name}</h2>
+        <div className={classes.titleRow}>
+          <h2 className={classes.name}>{name}</h2>
+          <span className={classes.status} data-status={status}>
+            {status}
+          </span>
+        </div>
         <p className={classes.phone}>{phone}</p>
       </div>
 
@@ -26,7 +45,9 @@ const ClientInfo = ({ client }: IClientInfoProps) => {
         <div className={classes.list}>
           <div className={classes.row}>
             <span className={classes.label}>Тариф</span>
-            <span className={classes.value}>{membership.planId}</span>
+            <span className={classes.value}>
+              {currentPlan ? currentPlan.title : membership.planId}
+            </span>
           </div>
           <div className={classes.row}>
             <span className={classes.label}>Действует до</span>
@@ -45,6 +66,35 @@ const ClientInfo = ({ client }: IClientInfoProps) => {
         </div>
       ) : (
         <p className={classes.empty}>Абонемента нет</p>
+      )}
+
+      {canSell ? (
+        <div className={classes.sell}>
+          <select
+            className={classes.select}
+            value={planId ?? ""}
+            onChange={handlePlan}
+          >
+            <option value="">Выберите тариф</option>
+            {plans.map((plan) => (
+              <option key={plan.id} value={plan.id}>
+                {plan.title} — {plan.days} дн. — {plan.price} ₽
+              </option>
+            ))}
+          </select>
+          <button
+            type="button"
+            className={classes.button}
+            disabled={planId === null}
+            onClick={handleSell}
+          >
+            Продать абонемент
+          </button>
+        </div>
+      ) : (
+        <p className={classes.empty}>
+          Абонемент действует, новый продать нельзя
+        </p>
       )}
 
       <div className={classes.history}>

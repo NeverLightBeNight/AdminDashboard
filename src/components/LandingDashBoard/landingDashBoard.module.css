@@ -24,3 +24,21 @@
   font-size: 23px;
   letter-spacing: var(--letter-spacing-reception-landing-title);
 }
+
+@media (max-width: 400px) {
+  .landing {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+  }
+
+  .reception {
+    font-size: 15px;
+    line-height: 40px;
+  }
+
+  .landing__title {
+    font-size: 15px;
+  }
+}

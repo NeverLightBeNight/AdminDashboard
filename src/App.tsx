@@ -1,13 +1,17 @@
 import { useState, type ChangeEvent } from "react";
 import LandingDashboard from "./components/LandingDashBoard/LandingDashboard";
-import { clients } from "./data/clients";
+import { clients as initialClients } from "./data/clients";
+import { plans } from "./data/plans";
 import Search from "./components/Search";
 import Warn from "./components/Warn";
 import ClientInfo from "./components/ClientInfo/ClientInfo";
-import type { IClient } from "./types/t-clients";
 import { getMembershipStatus } from "./utils/membershipStatus";
+import { addDays, getToday } from "./utils/date";
+import type { IClient } from "./types/t-clients";
+import type { IPlan } from "./types/t-plans";
 
 const App = () => {
+  const [clients, setClients] = useState<IClient[]>(initialClients);
   const [searchValue, setSearchValue] = useState<string>("");
   const [selectedId, setSelectedId] = useState<number | null>(null);
 
@@ -35,6 +39,27 @@ const App = () => {
     setSelectedId(id);
   };
 
+  const sellMembership = (clientId: number, planId: number): void => {
+    const plan: IPlan | undefined = plans.find(({ id }) => id === planId);
+    if (!plan) return;
+
+    setClients((prev) =>
+      prev.map((client) => {
+        if (client.id !== clientId) return client;
+        if (getMembershipStatus(client) === "Активен") return client;
+
+        return {
+          ...client,
+          membership: {
+            planId: plan.id,
+            endDate: addDays(getToday(), plan.days),
+            visitsLeft: plan.visits,
+          },
+        };
+      })
+    );
+  };
+
   return (
     <>
       <LandingDashboard />
@@ -50,9 +75,7 @@ const App = () => {
                 </li>
               )}
               {clients.length > 0 && filteredClients.length === 0 && (
-                <li className="dashboard__info--clients-p">
-                  Ничего не найдено
-                </li>
+                <li className="dashboard__info--clients-p">Ничего не найдено</li>
               )}
               {filteredClients.map((client) => {
                 const status = getMembershipStatus(client);
@@ -85,7 +108,11 @@ const App = () => {
           </div>
 
           <div className="dashboard__info--clients">
-            {selectedClient ? <ClientInfo client={selectedClient} /> : <Warn />}
+            {selectedClient ? (
+              <ClientInfo client={selectedClient} onSell={sellMembership} />
+            ) : (
+              <Warn />
+            )}
           </div>
         </div>
       </div>
