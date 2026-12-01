@@ -1,11 +1,43 @@
 import LandingDashboard from "./components/LandingDashBoard/LandingDashboard";
+import { clients } from "./data/clients";
 
 const App = () => {
-  return(
+  return (
     <>
       <LandingDashboard />
+      <div className="container">
+        <div className="dashboard">
+          <div className="dashboard__search--clients">
+            <input
+              type="search"
+              placeholder="Поиск по имени или телефону..."
+              className="dashboard__search--input"
+            />
+
+            <ul className="dashboard__search--list">
+              {clients.map((client) => (
+                <li key={client.id} className="dashboard__search--list--item">
+                  <div className="dashboard__search--list--info">
+                    <h2 className="dashboard__search--list--item-name">
+                      {client.name}
+                    </h2>
+                    <p className="dashboard__search--list--item-phone">
+                      {client.phone}
+                    </p>
+                  </div>
+
+                  <p className="dashboard__search--list--item-status">
+                    Активен
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="dashboard__info--clients"></div>
+        </div>
+      </div>
     </>
-  )
-}
+  );
+};
 
 export default App;

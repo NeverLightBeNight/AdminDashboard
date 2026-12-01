@@ -52,4 +52,139 @@ export const clients: IClient[] = [
     },
     visits: ["2026-11-12", "2026-11-15", "2026-11-17"],
   },
+
+
+
+    {
+    id: 5,
+    name: "Елена Орлова",
+    phone: "+7 900 555-66-77",
+    membership: {
+      planId: 3,
+      endDate: "2026-12-15",
+      visitsLeft: null,
+    },
+    visits: ["2026-11-12", "2026-11-15", "2026-11-17"],
+  },
+    {
+    id: 5,
+    name: "Елена Орлова",
+    phone: "+7 900 555-66-77",
+    membership: {
+      planId: 3,
+      endDate: "2026-12-15",
+      visitsLeft: null,
+    },
+    visits: ["2026-11-12", "2026-11-15", "2026-11-17"],
+  },
+    {
+    id: 5,
+    name: "Елена Орлова",
+    phone: "+7 900 555-66-77",
+    membership: {
+      planId: 3,
+      endDate: "2026-12-15",
+      visitsLeft: null,
+    },
+    visits: ["2026-11-12", "2026-11-15", "2026-11-17"],
+  },
+    {
+    id: 5,
+    name: "Елена Орлова",
+    phone: "+7 900 555-66-77",
+    membership: {
+      planId: 3,
+      endDate: "2026-12-15",
+      visitsLeft: null,
+    },
+    visits: ["2026-11-12", "2026-11-15", "2026-11-17"],
+  },
+    {
+    id: 5,
+    name: "Елена Орлова",
+    phone: "+7 900 555-66-77",
+    membership: {
+      planId: 3,
+      endDate: "2026-12-15",
+      visitsLeft: null,
+    },
+    visits: ["2026-11-12", "2026-11-15", "2026-11-17"],
+  },
+    {
+    id: 5,
+    name: "Елена Орлова",
+    phone: "+7 900 555-66-77",
+    membership: {
+      planId: 3,
+      endDate: "2026-12-15",
+      visitsLeft: null,
+    },
+    visits: ["2026-11-12", "2026-11-15", "2026-11-17"],
+  },
+    {
+    id: 5,
+    name: "Елена Орлова",
+    phone: "+7 900 555-66-77",
+    membership: {
+      planId: 3,
+      endDate: "2026-12-15",
+      visitsLeft: null,
+    },
+    visits: ["2026-11-12", "2026-11-15", "2026-11-17"],
+  },
+    {
+    id: 5,
+    name: "Елена Орлова",
+    phone: "+7 900 555-66-77",
+    membership: {
+      planId: 3,
+      endDate: "2026-12-15",
+      visitsLeft: null,
+    },
+    visits: ["2026-11-12", "2026-11-15", "2026-11-17"],
+  },
+    {
+    id: 5,
+    name: "Елена Орлова",
+    phone: "+7 900 555-66-77",
+    membership: {
+      planId: 3,
+      endDate: "2026-12-15",
+      visitsLeft: null,
+    },
+    visits: ["2026-11-12", "2026-11-15", "2026-11-17"],
+  },
+    {
+    id: 5,
+    name: "Елена Орлова",
+    phone: "+7 900 555-66-77",
+    membership: {
+      planId: 3,
+      endDate: "2026-12-15",
+      visitsLeft: null,
+    },
+    visits: ["2026-11-12", "2026-11-15", "2026-11-17"],
+  },
+    {
+    id: 5,
+    name: "Елена Орлова",
+    phone: "+7 900 555-66-77",
+    membership: {
+      planId: 3,
+      endDate: "2026-12-15",
+      visitsLeft: null,
+    },
+    visits: ["2026-11-12", "2026-11-15", "2026-11-17"],
+  },
+    {
+    id: 5,
+    name: "Елена Орлова",
+    phone: "+7 900 555-66-77",
+    membership: {
+      planId: 3,
+      endDate: "2026-12-15",
+      visitsLeft: null,
+    },
+    visits: ["2026-11-12", "2026-11-15", "2026-11-17"],
+  },
 ];
